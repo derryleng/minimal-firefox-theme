@@ -50,7 +50,11 @@
   /* Remove donations */
   ytd-donation-shelf-renderer,
   /* Remove videos with badges */
-  ytd-rich-item-renderer:has(yt-badge-view-model) {
+  ytd-rich-item-renderer:has(yt-badge-view-model),
+  /* Hide "Watch and play" playables shelf in the watch page recommendations */
+  ytd-horizontal-card-list-renderer:has(ytd-mini-game-card-view-model),
+  /* Hide the "More" dropdown in the sidebar (identified by its three-dot icon) */
+  ytd-guide-collapsible-section-entry-renderer:has(#header-entry path[d^="M6 10a2 2 0 100 4"]) {
     display: none !important;
   }
 
