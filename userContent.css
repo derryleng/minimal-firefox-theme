@@ -31,8 +31,6 @@
   /* Sidebar */
   /* Shorts button */
   ytd-guide-entry-renderer:has(a#endpoint[title="Shorts"]),
-  /* Sections 4 to 6 */
-  #sections.ytd-guide-renderer > .ytd-guide-renderer:nth-child(n+4):nth-child(-n+6),
   /* "More" dropdown (identified by its three-dot icon) */
   ytd-guide-collapsible-section-entry-renderer:has(#header-entry path[d^="M6 10a2 2 0 100 4"]),
   #footer.ytd-guide-renderer,
