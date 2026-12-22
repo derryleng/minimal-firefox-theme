@@ -1,10 +1,17 @@
 :root {
-  --uc-theme-colour: rgb(0, 0, 0);
+  --uc-theme-colour: #000;
+  --uc-hover-colour: rgb(35, 35, 35);
+  --uc-active-colour: rgb(50, 50, 50);
   --uc-urlbar-width: clamp(250px, 40vw, 1000px);
   --uc-tab-outline-selected: rgb(215, 215, 215);
   --uc-tab-outline-multiselected: rgb(130, 130, 130);
+  --uc-tab-text-dim: rgb(165, 165, 170);
+  --uc-tab-text-dim-hover: rgb(215, 215, 220);
+  --uc-panel-text: #e0e0e6;
+  --arrowpanel-menuitem-padding: 4px 8px !important;
 }
 
+/* Flat, borderless, single-colour toolbars */
 body,
 #main-window,
 #toolbar-menubar,
@@ -13,7 +20,6 @@ body,
 #navigator-toolbox,
 #sidebar-box,
 #nav-bar,
-#urlbar-background,
 .urlbar-background {
   background: var(--uc-theme-colour) !important;
   margin: 0 !important;
@@ -22,24 +28,23 @@ body,
   box-shadow: none !important;
 }
 
+/* Tabs: same background in every state, outlines mark selection instead */
 .tabbrowser-tab {
   --tab-background-color: var(--uc-theme-colour) !important;
   --tab-background-color-hover: var(--uc-theme-colour) !important;
   --tab-background-color-selected: var(--uc-theme-colour) !important;
 }
 
-.tab-background {
-  background-color: var(--uc-theme-colour) !important;
+.tab-background:is([selected], [multiselected]) {
+  outline: none !important;
 }
 
 .tab-background[multiselected] {
-  outline: none !important;
   box-shadow: inset 0 0 0 1px var(--uc-tab-outline-multiselected) !important;
 }
 
 .tab-background[selected] {
   --tab-border-color-accent: linear-gradient(transparent, transparent) !important;
-  outline: none !important;
   box-shadow: inset 0 0 0 1px var(--uc-tab-outline-selected) !important;
 }
 
@@ -50,15 +55,13 @@ body,
 
 /* Slightly dimmer text on tabs that aren't active or selected */
 .tabbrowser-tab:not([selected], [multiselected]) {
-  --tab-text-color: rgb(165, 165, 170);
-  --tab-text-color-hover: rgb(215, 215, 220);
+  --tab-text-color: var(--uc-tab-text-dim);
+  --tab-text-color-hover: var(--uc-tab-text-dim-hover);
 }
 
 /* Remove separator between the toolbars and the page */
 .browserContainer {
-  border-block-start: none !important;
-  border-inline-start: none !important;
-  border-inline-end: none !important;
+  border: none !important;
 }
 
 /* Hide tab close button */
@@ -100,9 +103,9 @@ body,
 /* Search engine picker button in the URL bar (a moz-button, type="muted") */
 .searchmode-switcher {
   --button-background-color-muted: var(--uc-theme-colour) !important;
-  --button-background-color-muted-hover: rgb(35, 35, 35) !important;
-  --button-background-color-muted-active: rgb(50, 50, 50) !important;
-  --button-background-color-muted-selected: rgb(50, 50, 50) !important;
+  --button-background-color-muted-hover: var(--uc-hover-colour) !important;
+  --button-background-color-muted-active: var(--uc-active-colour) !important;
+  --button-background-color-muted-selected: var(--uc-active-colour) !important;
 }
 
 /* Context menus and popup panels */
@@ -115,7 +118,7 @@ menupopup,
 #unified-extensions-panel,
 #widget-overflow {
   --panel-background-color: var(--uc-theme-colour) !important;
-  --panel-text-color: #e0e0e6 !important;
+  --panel-text-color: var(--uc-panel-text) !important;
   --panel-border-color: threedshadow !important;
 }
 
@@ -124,8 +127,4 @@ menupopup:not(.in-menulist) > menuitem,
 menupopup:not(.in-menulist) > menu {
   padding-block: 4px !important;
   min-height: unset !important;
-}
-
-:root {
-  --arrowpanel-menuitem-padding: 4px 8px !important;
 }
