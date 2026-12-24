@@ -58,6 +58,8 @@
   /* Watch page */
   /* "Watch and play" playables shelf in the recommendations */
   ytd-horizontal-card-list-renderer:has(ytd-mini-game-card-view-model),
+  /* Third suggested video (nth-of-type ignores shelves and ads between videos) */
+  ytd-watch-next-secondary-results-renderer #contents.ytd-item-section-renderer > yt-lockup-view-model:nth-of-type(3),
 
   /* Channel page */
   /* Banner */
